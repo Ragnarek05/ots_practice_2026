@@ -1,0 +1,3 @@
+PREFIX uni: <https://example.org/ots/university#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?teacher WHERE { ?student uni:studiesCourse uni:SystemsTheory . ?teacher uni:teaches uni:SystemsTheory }

@@ -1,0 +1,264 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uni: <https://example.org/ots/university#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ots/university> a owl:Ontology ;
+    rdfs:label "Структура университета. Вариант 1"@ru ;
+    rdfs:comment "Учебная модель. Все экземпляры и имена вымышлены. Без SWRL-правил."@ru .
+
+uni:courseTitle a owl:DatatypeProperty ;
+    rdfs:domain uni:Course ;
+    rdfs:range xsd:string .
+
+uni:credits a owl:DatatypeProperty ;
+    rdfs:domain uni:Course ;
+    rdfs:range xsd:positiveInteger .
+
+uni:employs a owl:ObjectProperty ;
+    rdfs:label "имеет преподавателя"@ru ;
+    rdfs:domain uni:Department ;
+    rdfs:range uni:Teacher ;
+    owl:inverseOf uni:worksAt .
+
+uni:fullName a owl:DatatypeProperty ;
+    rdfs:domain uni:Person ;
+    rdfs:range xsd:string .
+
+uni:hasDepartment a owl:ObjectProperty ;
+    rdfs:label "имеет кафедру"@ru ;
+    rdfs:domain uni:Faculty ;
+    rdfs:range uni:Department ;
+    owl:inverseOf uni:departmentOf .
+
+uni:hasFaculty a owl:ObjectProperty ;
+    rdfs:label "имеет факультет"@ru ;
+    rdfs:domain uni:University ;
+    rdfs:range uni:Faculty ;
+    owl:inverseOf uni:facultyOf .
+
+uni:offersCourse a owl:ObjectProperty ;
+    rdfs:label "обеспечивает курс"@ru ;
+    rdfs:domain uni:Department ;
+    rdfs:range uni:Course ;
+    owl:inverseOf uni:offeredBy .
+
+uni:studiesCourse a owl:ObjectProperty ;
+    rdfs:label "изучает"@ru ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:Course ;
+    owl:inverseOf uni:hasStudent .
+
+uni:teaches a owl:ObjectProperty ;
+    rdfs:label "преподаёт"@ru ;
+    rdfs:domain uni:Teacher ;
+    rdfs:range uni:Course ;
+    owl:inverseOf uni:taughtBy .
+
+uni:title a owl:DatatypeProperty ;
+    rdfs:domain uni:Organization ;
+    rdfs:range xsd:string .
+
+uni:StudentIvanov a owl:NamedIndividual,
+        uni:Student ;
+    rdfs:label "Иванов Пётр Алексеевич"@ru ;
+    uni:enrolledIn uni:SystemsDepartment ;
+    uni:fullName "Иванов Пётр Алексеевич"^^xsd:string ;
+    uni:studiesCourse uni:SystemsTheory .
+
+uni:StudentPetrova a owl:NamedIndividual,
+        uni:Student ;
+    rdfs:label "Петрова Анна Сергеевна"@ru ;
+    uni:enrolledIn uni:SystemsDepartment ;
+    uni:fullName "Петрова Анна Сергеевна"^^xsd:string ;
+    uni:studiesCourse uni:Programming,
+        uni:SystemsTheory .
+
+uni:StudentSmirnov a owl:NamedIndividual,
+        uni:Student ;
+    rdfs:label "Смирнов Алексей Игоревич"@ru ;
+    uni:enrolledIn uni:SoftwareDepartment ;
+    uni:fullName "Смирнов Алексей Игоревич"^^xsd:string ;
+    uni:studiesCourse uni:Databases,
+        uni:Programming .
+
+uni:StudentVolkova a owl:NamedIndividual,
+        uni:Student ;
+    rdfs:label "Волкова Мария Олеговна"@ru ;
+    uni:enrolledIn uni:ElectronicsDepartment ;
+    uni:fullName "Волкова Мария Олеговна"^^xsd:string ;
+    uni:studiesCourse uni:Electronics .
+
+uni:UniversityExample a owl:NamedIndividual,
+        uni:University ;
+    rdfs:label "Учебный университет"@ru ;
+    uni:hasFaculty uni:EngineeringFaculty,
+        uni:ITFaculty ;
+    uni:title "Учебный университет"^^xsd:string .
+
+uni:enrolledIn a owl:ObjectProperty ;
+    rdfs:label "обучается на кафедре"@ru ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:Department ;
+    owl:inverseOf uni:hasEnrolledStudent .
+
+uni:hasEnrolledStudent a owl:ObjectProperty ;
+    rdfs:domain uni:Department ;
+    rdfs:range uni:Student .
+
+uni:hasStudent a owl:ObjectProperty ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Student .
+
+uni:taughtBy a owl:ObjectProperty ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Teacher .
+
+uni:EngineeringFaculty a owl:NamedIndividual,
+        uni:Faculty ;
+    rdfs:label "Инженерный факультет"@ru ;
+    uni:hasDepartment uni:ElectronicsDepartment ;
+    uni:title "Инженерный факультет"^^xsd:string .
+
+uni:ITFaculty a owl:NamedIndividual,
+        uni:Faculty ;
+    rdfs:label "Факультет информационных технологий"@ru ;
+    uni:hasDepartment uni:SoftwareDepartment,
+        uni:SystemsDepartment ;
+    uni:title "Факультет информационных технологий"^^xsd:string .
+
+uni:TeacherMorozov a owl:NamedIndividual,
+        uni:Teacher ;
+    rdfs:label "Морозов Игорь Сергеевич"@ru ;
+    uni:fullName "Морозов Игорь Сергеевич"^^xsd:string ;
+    uni:teaches uni:Electronics .
+
+uni:TeacherOrlova a owl:NamedIndividual,
+        uni:Teacher ;
+    rdfs:label "Орлова Елена Павловна"@ru ;
+    uni:fullName "Орлова Елена Павловна"^^xsd:string ;
+    uni:teaches uni:Databases,
+        uni:Programming .
+
+uni:TeacherSokolov a owl:NamedIndividual,
+        uni:Teacher ;
+    rdfs:label "Соколов Андрей Викторович"@ru ;
+    uni:fullName "Соколов Андрей Викторович"^^xsd:string ;
+    uni:teaches uni:SystemsTheory .
+
+uni:departmentOf a owl:ObjectProperty ;
+    rdfs:domain uni:Department ;
+    rdfs:range uni:Faculty .
+
+uni:facultyOf a owl:ObjectProperty ;
+    rdfs:domain uni:Faculty ;
+    rdfs:range uni:University .
+
+uni:offeredBy a owl:ObjectProperty ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Department .
+
+uni:worksAt a owl:ObjectProperty ;
+    rdfs:domain uni:Teacher ;
+    rdfs:range uni:Department .
+
+uni:ElectronicsDepartment a owl:NamedIndividual,
+        uni:Department ;
+    rdfs:label "Кафедра электроники"@ru ;
+    uni:employs uni:TeacherMorozov ;
+    uni:offersCourse uni:Electronics ;
+    uni:title "Кафедра электроники"^^xsd:string .
+
+uni:SoftwareDepartment a owl:NamedIndividual,
+        uni:Department ;
+    rdfs:label "Кафедра программирования"@ru ;
+    uni:employs uni:TeacherOrlova ;
+    uni:offersCourse uni:Databases,
+        uni:Programming ;
+    uni:title "Кафедра программирования"^^xsd:string .
+
+uni:Databases a owl:NamedIndividual,
+        uni:Course ;
+    rdfs:label "Базы данных"@ru ;
+    uni:courseTitle "Базы данных"^^xsd:string ;
+    uni:credits "5"^^xsd:positiveInteger .
+
+uni:Electronics a owl:NamedIndividual,
+        uni:Course ;
+    rdfs:label "Электроника"@ru ;
+    uni:courseTitle "Электроника"^^xsd:string ;
+    uni:credits "5"^^xsd:positiveInteger .
+
+uni:Organization a owl:Class ;
+    rdfs:label "Организация"@ru ;
+    owl:disjointWith uni:Course,
+        uni:Person .
+
+uni:Person a owl:Class ;
+    rdfs:label "Человек"@ru ;
+    owl:disjointWith uni:Course .
+
+uni:SystemsDepartment a owl:NamedIndividual,
+        uni:Department ;
+    rdfs:label "Кафедра системного анализа"@ru ;
+    uni:employs uni:TeacherSokolov ;
+    uni:offersCourse uni:SystemsTheory ;
+    uni:title "Кафедра системного анализа"^^xsd:string .
+
+uni:University a owl:Class ;
+    rdfs:label "Университет"@ru ;
+    rdfs:subClassOf uni:Organization ;
+    owl:disjointWith uni:Department,
+        uni:Faculty .
+
+uni:Programming a owl:NamedIndividual,
+        uni:Course ;
+    rdfs:label "Программирование"@ru ;
+    uni:courseTitle "Программирование"^^xsd:string ;
+    uni:credits "5"^^xsd:positiveInteger .
+
+uni:SystemsTheory a owl:NamedIndividual,
+        uni:Course ;
+    rdfs:label "Основы теории систем"@ru ;
+    uni:courseTitle "Основы теории систем"^^xsd:string ;
+    uni:credits "4"^^xsd:positiveInteger .
+
+uni:Teacher a owl:Class ;
+    rdfs:label "Преподаватель"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uni:worksAt ;
+            owl:someValuesFrom uni:Department ],
+        uni:Person .
+
+uni:Faculty a owl:Class ;
+    rdfs:label "Факультет"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uni:facultyOf ;
+            owl:someValuesFrom uni:University ],
+        uni:Organization ;
+    owl:disjointWith uni:Department .
+
+uni:Student a owl:Class ;
+    rdfs:label "Студент"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uni:enrolledIn ;
+            owl:someValuesFrom uni:Department ],
+        uni:Person .
+
+uni:Course a owl:Class ;
+    rdfs:label "Учебный курс"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uni:offeredBy ;
+            owl:someValuesFrom uni:Department ] .
+
+uni:Department a owl:Class ;
+    rdfs:label "Кафедра"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uni:departmentOf ;
+            owl:someValuesFrom uni:Faculty ],
+        uni:Organization .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( uni:UniversityExample uni:ITFaculty uni:EngineeringFaculty uni:SystemsDepartment uni:SoftwareDepartment uni:ElectronicsDepartment uni:TeacherSokolov uni:TeacherOrlova uni:TeacherMorozov uni:StudentIvanov uni:StudentPetrova uni:StudentSmirnov uni:StudentVolkova uni:SystemsTheory uni:Programming uni:Databases uni:Electronics ) .
+

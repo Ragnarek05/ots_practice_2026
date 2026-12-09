@@ -1,0 +1,149 @@
+{
+  "variant": 1,
+  "description": "Движение из центра по спирали наружу",
+  "states": [
+    {
+      "name": "Начальное",
+      "codename": "INIT"
+    },
+    {
+      "name": "Движение вверх",
+      "codename": "UP"
+    },
+    {
+      "name": "Движение влево",
+      "codename": "LEFT"
+    },
+    {
+      "name": "Движение вниз",
+      "codename": "DOWN"
+    },
+    {
+      "name": "Движение вправо",
+      "codename": "RIGHT"
+    },
+    {
+      "name": "Остановка",
+      "codename": "STOP"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "Движение вверх завершено",
+      "codename": "y >= turn"
+    },
+    {
+      "name": "Движение влево завершено",
+      "codename": "x <= -turn"
+    },
+    {
+      "name": "Движение вниз завершено",
+      "codename": "y <= -turn"
+    },
+    {
+      "name": "Движение вправо завершено",
+      "codename": "x >= turn"
+    },
+    {
+      "name": "Условие всегда истинно",
+      "codename": "True"
+    },
+    {
+      "name": "Циклы завершены",
+      "codename": "turn > num_turns"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Разворот вверх",
+      "codename": "t.setheading(90)"
+    },
+    {
+      "name": "Разворот влево",
+      "codename": "t.setheading(180)"
+    },
+    {
+      "name": "Разворот вниз",
+      "codename": "t.setheading(270)"
+    },
+    {
+      "name": "Разворот вправо",
+      "codename": "t.setheading(0)"
+    },
+    {
+      "name": "Начало нового витка",
+      "codename": "turn = turn + 1"
+    }
+  ],
+  "processes": [
+    {
+      "name": "Перемещение",
+      "codename": "t.forward(10)"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "INIT",
+      "to": "UP",
+      "condition": "True",
+      "actions": [
+        "t.setheading(90)"
+      ]
+    },
+    {
+      "from": "UP",
+      "to": "STOP",
+      "condition": "turn > num_turns",
+      "actions": []
+    },
+    {
+      "from": "UP",
+      "to": "LEFT",
+      "condition": "y >= turn",
+      "actions": [
+        "t.setheading(180)"
+      ]
+    },
+    {
+      "from": "LEFT",
+      "to": "DOWN",
+      "condition": "x <= -turn",
+      "actions": [
+        "t.setheading(270)"
+      ]
+    },
+    {
+      "from": "DOWN",
+      "to": "RIGHT",
+      "condition": "y <= -turn",
+      "actions": [
+        "t.setheading(0)"
+      ]
+    },
+    {
+      "from": "RIGHT",
+      "to": "UP",
+      "condition": "x >= turn",
+      "actions": [
+        "t.setheading(90)",
+        "turn = turn + 1"
+      ]
+    }
+  ],
+  "process_assignments": {
+    "UP": "Перемещение",
+    "LEFT": "Перемещение",
+    "DOWN": "Перемещение",
+    "RIGHT": "Перемещение"
+  },
+  "parameters": {
+    "num_turns": 5,
+    "initial_turn": 1,
+    "pixels_per_unit": 10
+  },
+  "execution_notes": [
+    "Координаты x,y выражены в клетках; одна клетка равна 10 пикселям turtle.",
+    "Переход UP → STOP проверяется раньше остальных переходов.",
+    "JSON — локальное описание модели, не заявлен как формат импорта Streamlit."
+  ]
+}

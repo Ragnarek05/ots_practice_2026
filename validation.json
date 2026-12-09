@@ -1,0 +1,42 @@
+[
+  {
+    "turns": 1,
+    "steps": 6,
+    "final": [
+      1,
+      -1
+    ],
+    "state": "STOP",
+    "passed": true
+  },
+  {
+    "turns": 2,
+    "steps": 20,
+    "final": [
+      2,
+      -2
+    ],
+    "state": "STOP",
+    "passed": true
+  },
+  {
+    "turns": 5,
+    "steps": 110,
+    "final": [
+      5,
+      -5
+    ],
+    "state": "STOP",
+    "passed": true
+  },
+  {
+    "turns": 10,
+    "steps": 420,
+    "final": [
+      10,
+      -10
+    ],
+    "state": "STOP",
+    "passed": true
+  }
+]

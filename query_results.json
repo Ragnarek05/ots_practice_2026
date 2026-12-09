@@ -1,0 +1,51 @@
+[
+  {
+    "question": "Кафедры факультета ИТ",
+    "rows": [
+      [
+        "uni:SoftwareDepartment"
+      ],
+      [
+        "uni:SystemsDepartment"
+      ]
+    ]
+  },
+  {
+    "question": "Курсы преподавателя Орловой",
+    "rows": [
+      [
+        "uni:Databases"
+      ],
+      [
+        "uni:Programming"
+      ]
+    ]
+  },
+  {
+    "question": "Студенты курса ОТС",
+    "rows": [
+      [
+        "uni:StudentIvanov"
+      ],
+      [
+        "uni:StudentPetrova"
+      ]
+    ]
+  },
+  {
+    "question": "Факультет курса ОТС",
+    "rows": [
+      [
+        "uni:ITFaculty"
+      ]
+    ]
+  },
+  {
+    "question": "Преподаватели студентов курса ОТС",
+    "rows": [
+      [
+        "uni:TeacherSokolov"
+      ]
+    ]
+  }
+]

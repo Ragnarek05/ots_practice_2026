@@ -1,0 +1,3 @@
+PREFIX uni: <https://example.org/ots/university#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?department WHERE { uni:ITFaculty uni:hasDepartment ?department } ORDER BY ?department

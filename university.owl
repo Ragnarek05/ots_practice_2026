@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:uni="https://example.org/ots/university#"
+>
+  <rdf:Description rdf:nodeID="Na3ee5c0f01c14e9ba1c4a852330afdc4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="Nc0d7471377df43d6b7ccd106cb982ab4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#SystemsDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:label xml:lang="ru">Кафедра системного анализа</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кафедра системного анализа</uni:title>
+    <uni:employs rdf:resource="https://example.org/ots/university#TeacherSokolov"/>
+    <uni:offersCourse rdf:resource="https://example.org/ots/university#SystemsTheory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#TeacherMorozov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Teacher"/>
+    <rdfs:label xml:lang="ru">Морозов Игорь Сергеевич</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Морозов Игорь Сергеевич</uni:fullName>
+    <uni:teaches rdf:resource="https://example.org/ots/university#Electronics"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2e7a8f2929424b068b1152262f69e8e7">
+    <rdf:first rdf:resource="https://example.org/ots/university#SoftwareDepartment"/>
+    <rdf:rest rdf:nodeID="N0a4386bdf2774ffca9d0c1cf3e77e99c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Человек</rdfs:label>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#StudentSmirnov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:label xml:lang="ru">Смирнов Алексей Игоревич</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Смирнов Алексей Игоревич</uni:fullName>
+    <uni:enrolledIn rdf:resource="https://example.org/ots/university#SoftwareDepartment"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#Programming"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#Databases"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Databases">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:label xml:lang="ru">Базы данных</rdfs:label>
+    <uni:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Базы данных</uni:courseTitle>
+    <uni:credits rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">5</uni:credits>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#employs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Teacher"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#worksAt"/>
+    <rdfs:label xml:lang="ru">имеет преподавателя</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12bcc44ecd734fa1a80aa82a6f448a81">
+    <rdf:first rdf:resource="https://example.org/ots/university#StudentPetrova"/>
+    <rdf:rest rdf:nodeID="N7ef44cc50714480885b5a6ac3ea80b79"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Faculty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Факультет</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ots/university#Organization"/>
+    <rdfs:subClassOf rdf:nodeID="N9e18451eb27940829bfe99ec37a91798"/>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#TeacherOrlova">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Teacher"/>
+    <rdfs:label xml:lang="ru">Орлова Елена Павловна</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Орлова Елена Павловна</uni:fullName>
+    <uni:teaches rdf:resource="https://example.org/ots/university#Programming"/>
+    <uni:teaches rdf:resource="https://example.org/ots/university#Databases"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Course">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Учебный курс</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="N3441125963294d73863a19348397b07a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N11157a6b84a0423191ba90268bc97673">
+    <rdf:first rdf:resource="https://example.org/ots/university#SystemsTheory"/>
+    <rdf:rest rdf:nodeID="N746de2ba81224501a2719e3a01352d75"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Programming">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:label xml:lang="ru">Программирование</rdfs:label>
+    <uni:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Программирование</uni:courseTitle>
+    <uni:credits rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">5</uni:credits>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#StudentPetrova">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:label xml:lang="ru">Петрова Анна Сергеевна</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Петрова Анна Сергеевна</uni:fullName>
+    <uni:enrolledIn rdf:resource="https://example.org/ots/university#SystemsDepartment"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#SystemsTheory"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#Programming"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#hasDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Faculty"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Department"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#departmentOf"/>
+    <rdfs:label xml:lang="ru">имеет кафедру</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Organization"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#EngineeringFaculty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Faculty"/>
+    <rdfs:label xml:lang="ru">Инженерный факультет</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Инженерный факультет</uni:title>
+    <uni:hasDepartment rdf:resource="https://example.org/ots/university#ElectronicsDepartment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#StudentIvanov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:label xml:lang="ru">Иванов Пётр Алексеевич</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Иванов Пётр Алексеевич</uni:fullName>
+    <uni:enrolledIn rdf:resource="https://example.org/ots/university#SystemsDepartment"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#SystemsTheory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Organization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Организация</rdfs:label>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Person"/>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9f6487d247ef4473aacaf3d4493d2d77">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ots/university#departmentOf"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ots/university#Faculty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N75197d279ece44eeb54037ba851ad39a">
+    <rdf:first rdf:resource="https://example.org/ots/university#Electronics"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#ElectronicsDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:label xml:lang="ru">Кафедра электроники</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кафедра электроники</uni:title>
+    <uni:employs rdf:resource="https://example.org/ots/university#TeacherMorozov"/>
+    <uni:offersCourse rdf:resource="https://example.org/ots/university#Electronics"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Студент</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ots/university#Person"/>
+    <rdfs:subClassOf rdf:nodeID="Nb9cd3ee6afc9458896a9921ff6c40489"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#facultyOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Faculty"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#University"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#hasStudent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Student"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#offersCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Course"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#offeredBy"/>
+    <rdfs:label xml:lang="ru">обеспечивает курс</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d7d33a44cc349588fe4915b46320cb2">
+    <rdf:first rdf:resource="https://example.org/ots/university#Databases"/>
+    <rdf:rest rdf:nodeID="N75197d279ece44eeb54037ba851ad39a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5365a94d5657482a908f1fdfff9d3e35">
+    <rdf:first rdf:resource="https://example.org/ots/university#TeacherMorozov"/>
+    <rdf:rest rdf:nodeID="Nfb409fb1cbf442d2b288eeaf8ac50f3d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#enrolledIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Department"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#hasEnrolledStudent"/>
+    <rdfs:label xml:lang="ru">обучается на кафедре</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3441125963294d73863a19348397b07a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ots/university#offeredBy"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#UniversityExample">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#University"/>
+    <rdfs:label xml:lang="ru">Учебный университет</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Учебный университет</uni:title>
+    <uni:hasFaculty rdf:resource="https://example.org/ots/university#ITFaculty"/>
+    <uni:hasFaculty rdf:resource="https://example.org/ots/university#EngineeringFaculty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nea713afed2bd4784adcb25f76a8e517d">
+    <rdf:first rdf:resource="https://example.org/ots/university#EngineeringFaculty"/>
+    <rdf:rest rdf:nodeID="N94e3bb19e6354617a5d852333997019d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfb409fb1cbf442d2b288eeaf8ac50f3d">
+    <rdf:first rdf:resource="https://example.org/ots/university#StudentIvanov"/>
+    <rdf:rest rdf:nodeID="N12bcc44ecd734fa1a80aa82a6f448a81"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N746de2ba81224501a2719e3a01352d75">
+    <rdf:first rdf:resource="https://example.org/ots/university#Programming"/>
+    <rdf:rest rdf:nodeID="N2d7d33a44cc349588fe4915b46320cb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#ITFaculty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Faculty"/>
+    <rdfs:label xml:lang="ru">Факультет информационных технологий</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Факультет информационных технологий</uni:title>
+    <uni:hasDepartment rdf:resource="https://example.org/ots/university#SystemsDepartment"/>
+    <uni:hasDepartment rdf:resource="https://example.org/ots/university#SoftwareDepartment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb9cd3ee6afc9458896a9921ff6c40489">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ots/university#enrolledIn"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#credits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#hasFaculty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#University"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Faculty"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#facultyOf"/>
+    <rdfs:label xml:lang="ru">имеет факультет</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#University">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Университет</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ots/university#Organization"/>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Faculty"/>
+    <owl:disjointWith rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#worksAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Teacher"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#SystemsTheory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:label xml:lang="ru">Основы теории систем</rdfs:label>
+    <uni:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Основы теории систем</uni:courseTitle>
+    <uni:credits rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">4</uni:credits>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Teacher">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Преподаватель</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ots/university#Person"/>
+    <rdfs:subClassOf rdf:nodeID="Nf8517f38873d4ba092d720c0a83df538"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#SoftwareDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:label xml:lang="ru">Кафедра программирования</rdfs:label>
+    <uni:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кафедра программирования</uni:title>
+    <uni:employs rdf:resource="https://example.org/ots/university#TeacherOrlova"/>
+    <uni:offersCourse rdf:resource="https://example.org/ots/university#Programming"/>
+    <uni:offersCourse rdf:resource="https://example.org/ots/university#Databases"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Electronics">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:label xml:lang="ru">Электроника</rdfs:label>
+    <uni:courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Электроника</uni:courseTitle>
+    <uni:credits rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">5</uni:credits>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nffce38a5672a4451894c37fd38c4a642">
+    <rdf:first rdf:resource="https://example.org/ots/university#StudentVolkova"/>
+    <rdf:rest rdf:nodeID="N11157a6b84a0423191ba90268bc97673"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#StudentVolkova">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:label xml:lang="ru">Волкова Мария Олеговна</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Волкова Мария Олеговна</uni:fullName>
+    <uni:enrolledIn rdf:resource="https://example.org/ots/university#ElectronicsDepartment"/>
+    <uni:studiesCourse rdf:resource="https://example.org/ots/university#Electronics"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#TeacherSokolov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/ots/university#Teacher"/>
+    <rdfs:label xml:lang="ru">Соколов Андрей Викторович</rdfs:label>
+    <uni:fullName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Соколов Андрей Викторович</uni:fullName>
+    <uni:teaches rdf:resource="https://example.org/ots/university#SystemsTheory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#studiesCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Student"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Course"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#hasStudent"/>
+    <rdfs:label xml:lang="ru">изучает</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#Department">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Кафедра</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/ots/university#Organization"/>
+    <rdfs:subClassOf rdf:nodeID="N9f6487d247ef4473aacaf3d4493d2d77"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="ru">Структура университета. Вариант 1</rdfs:label>
+    <rdfs:comment xml:lang="ru">Учебная модель. Все экземпляры и имена вымышлены. Без SWRL-правил.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb3fa9f801a1f4422b41fffeb13fb6c5f">
+    <rdf:first rdf:resource="https://example.org/ots/university#ITFaculty"/>
+    <rdf:rest rdf:nodeID="Nea713afed2bd4784adcb25f76a8e517d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#taughtBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Teacher"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e18451eb27940829bfe99ec37a91798">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ots/university#facultyOf"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ots/university#University"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf8517f38873d4ba092d720c0a83df538">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/ots/university#worksAt"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nffe3719e2e344412aee419569b845cec">
+    <rdf:first rdf:resource="https://example.org/ots/university#TeacherSokolov"/>
+    <rdf:rest rdf:nodeID="N6c15022f8f7d4f4b9ec27b944a32e9b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ef44cc50714480885b5a6ac3ea80b79">
+    <rdf:first rdf:resource="https://example.org/ots/university#StudentSmirnov"/>
+    <rdf:rest rdf:nodeID="Nffce38a5672a4451894c37fd38c4a642"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc0d7471377df43d6b7ccd106cb982ab4">
+    <rdf:first rdf:resource="https://example.org/ots/university#UniversityExample"/>
+    <rdf:rest rdf:nodeID="Nb3fa9f801a1f4422b41fffeb13fb6c5f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#hasEnrolledStudent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Student"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#offeredBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#fullName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6c15022f8f7d4f4b9ec27b944a32e9b2">
+    <rdf:first rdf:resource="https://example.org/ots/university#TeacherOrlova"/>
+    <rdf:rest rdf:nodeID="N5365a94d5657482a908f1fdfff9d3e35"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#courseTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N94e3bb19e6354617a5d852333997019d">
+    <rdf:first rdf:resource="https://example.org/ots/university#SystemsDepartment"/>
+    <rdf:rest rdf:nodeID="N2e7a8f2929424b068b1152262f69e8e7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0a4386bdf2774ffca9d0c1cf3e77e99c">
+    <rdf:first rdf:resource="https://example.org/ots/university#ElectronicsDepartment"/>
+    <rdf:rest rdf:nodeID="Nffe3719e2e344412aee419569b845cec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#teaches">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Teacher"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Course"/>
+    <owl:inverseOf rdf:resource="https://example.org/ots/university#taughtBy"/>
+    <rdfs:label xml:lang="ru">преподаёт</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/ots/university#departmentOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/ots/university#Department"/>
+    <rdfs:range rdf:resource="https://example.org/ots/university#Faculty"/>
+  </rdf:Description>
+</rdf:RDF>
